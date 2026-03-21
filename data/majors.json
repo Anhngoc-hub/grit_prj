@@ -1,0 +1,86 @@
+[
+  {
+    "name": "Computer Science",
+    "field": "technology",
+    "description": "Study of algorithms, programming, artificial intelligence and computer systems.",
+    "riasec": ["I", "R"]
+  },
+  {
+    "name": "Software Engineering",
+    "field": "technology",
+    "description": "Focus on designing and building large scale software systems.",
+    "riasec": ["I", "R"]
+  },
+  {
+    "name": "Data Science",
+    "field": "technology",
+    "description": "Using statistics, machine learning and programming to analyze data.",
+    "riasec": ["I", "C"]
+  },
+  {
+    "name": "Mechanical Engineering",
+    "field": "technology",
+    "description": "Designing and building machines and mechanical systems.",
+    "riasec": ["R", "I"]
+  },
+  {
+    "name": "Business Administration",
+    "field": "business",
+    "description": "Study of management, operations and business strategy.",
+    "riasec": ["E", "C"]
+  },
+  {
+    "name": "Marketing",
+    "field": "business",
+    "description": "Focus on promoting products, branding and customer engagement.",
+    "riasec": ["E", "A"]
+  },
+  {
+    "name": "Finance",
+    "field": "finance",
+    "description": "Study of financial markets, investments and financial management.",
+    "riasec": ["C", "E"]
+  },
+  {
+    "name": "Accounting",
+    "field": "finance",
+    "description": "Focus on financial records, auditing and financial reporting.",
+    "riasec": ["C"]
+  },
+  {
+    "name": "Medicine",
+    "field": "healthcare",
+    "description": "Training to diagnose and treat diseases and improve patient health.",
+    "riasec": ["I", "S"]
+  },
+  {
+    "name": "Nursing",
+    "field": "healthcare",
+    "description": "Providing patient care and supporting healthcare teams.",
+    "riasec": ["S"]
+  },
+  {
+    "name": "Psychology",
+    "field": "education",
+    "description": "Study of human behavior, mental processes and psychological wellbeing.",
+    "riasec": ["S", "I"]
+  },
+  {
+    "name": "Education",
+    "field": "education",
+    "description": "Training to become teachers and educators.",
+    "riasec": ["S"]
+  },
+  {
+    "name": "Graphic Design",
+    "field": "creative",
+    "description": "Creating visual communication through images, typography and layout.",
+    "riasec": ["A"]
+  },
+  {
+    "name": "Multimedia Design",
+    "field": "creative",
+    "description": "Designing digital media including animation, video and interactive content.",
+    "riasec": ["A", "I"]
+  }
+]

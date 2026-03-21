@@ -1,0 +1,38 @@
+[
+  {
+    "id": "technology",
+    "name": "Technology & Engineering",
+    "description": "Careers related to computers, software development, engineering and technology innovation.",
+    "related_codes": ["I", "R"]
+  },
+  {
+    "id": "business",
+    "name": "Business & Management",
+    "description": "Careers related to business operations, marketing, entrepreneurship and management.",
+    "related_codes": ["E", "C"]
+  },
+  {
+    "id": "healthcare",
+    "name": "Healthcare & Medicine",
+    "description": "Careers focused on medical care, health science and helping people improve their health.",
+    "related_codes": ["S", "I"]
+  },
+  {
+    "id": "creative",
+    "name": "Arts & Creative Industries",
+    "description": "Careers related to creativity, design, media and artistic expression.",
+    "related_codes": ["A"]
+  },
+  {
+    "id": "education",
+    "name": "Education & Social Services",
+    "description": "Careers that involve teaching, mentoring, and supporting communities.",
+    "related_codes": ["S"]
+  },
+  {
+    "id": "finance",
+    "name": "Finance & Accounting",
+    "description": "Careers focused on financial analysis, accounting and managing financial systems.",
+    "related_codes": ["C", "E"]
+  }
+]

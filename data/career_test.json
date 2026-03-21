@@ -1,0 +1,207 @@
+[
+  {
+    "id": 1,
+    "question": "I like building kitchen cabinets or furniture from scratch.",
+    "type": "R"
+  },
+  {
+    "id": 2,
+    "question": "I like operating motorized machines or heavy equipment.",
+    "type": "R"
+  },
+  {
+    "id": 3,
+    "question": "I like repairing household appliances or fixing broken tools.",
+    "type": "R"
+  },
+
+  {
+    "id": 4,
+    "question": "I like working outdoors in a national park or forest setting.",
+    "type": "R"
+  },
+  {
+    "id": 5,
+    "question": "I like taking a course in auto mechanics or engine repair.",
+    "type": "R"
+  },
+  {
+    "id": 6,
+    "question": "I like assembling complex electronic equipment or hardware.",
+    "type": "R"
+  },
+  {
+    "id": 7,
+    "question": "I like refinishing furniture or working with wood.",
+    "type": "R"
+  },
+
+  {
+    "id": 8,
+    "question": "I like studying the structure of the human body and how it works.",
+    "type": "I"
+  },
+  {
+    "id": 9,
+    "question": "I like working in a science laboratory to conduct experiments.",
+    "type": "I"
+  },
+  {
+    "id": 10,
+    "question": "I like solving complex mathematical puzzles or equations.",
+    "type": "I"
+  },
+
+  {
+    "id": 11,
+    "question": "I like reading scientific or medical journals to stay updated.",
+    "type": "I"
+  },
+  {
+    "id": 12,
+    "question": "I like conducting a research project on a specific historical or scientific topic.",
+    "type": "I"
+  },
+  {
+    "id": 13,
+    "question": "I like learning how to use a microscope or other precision instruments.",
+    "type": "I"
+  },
+
+  {
+    "id": 14,
+    "question": "I like analyzing data to find a hidden trend or pattern.",
+    "type": "I"
+  },
+  {
+    "id": 15,
+    "question": "I like sketching, drawing, or painting as a way to express myself.",
+    "type": "A"
+  },
+  {
+    "id": 16,
+    "question": "I like writing stories, poetry, or articles for a publication.",
+    "type": "A"
+  },
+
+  {
+    "id": 17,
+    "question": "I like performing in a play, musical, or on a stage.",
+    "type": "A"
+  },
+  {
+    "id": 18,
+    "question": "I like designing a logo, a website layout, or a visual brand.",
+    "type": "A"
+  },
+  {
+    "id": 19,
+    "question": "I like playing a musical instrument or composing songs.",
+    "type": "A"
+  },
+  {
+    "id": 20,
+    "question": "I like decorating a room or designing an interior space.",
+    "type": "A"
+  },
+  {
+    "id": 21,
+    "question": "I like taking a photography or film class to capture moments.",
+    "type": "A"
+  },
+  {
+    "id": 22,
+    "question": "I like teaching or training others how to master a new skill.",
+    "type": "S"
+  },
+  {
+    "id": 23,
+    "question": "I like volunteering at a local charity, school, or hospital.",
+    "type": "S"
+  },
+  {
+    "id": 24,
+    "question": "I like helping people solve their personal or emotional problems.",
+    "type": "S"
+  },
+  {
+    "id": 25,
+    "question": "I like working with children or the elderly on a daily basis.",
+    "type": "S"
+  },
+  {
+    "id": 26,
+    "question": "I like leading a discussion group or a workshop.",
+    "type": "S"
+  },
+  {
+    "id": 27,
+    "question": "I like planning a party or a large social event for others.",
+    "type": "S"
+  },
+  {
+    "id": 28,
+    "question": "I like giving first aid or providing medical assistance to those in need.",
+    "type": "S"
+  },
+  {
+    "id": 29,
+    "question": "I like starting my own small business or launching a new project.",
+    "type": "E"
+  },
+  {
+    "id": 30,
+    "question": "I like leading a team to meet a high-pressure deadline.",
+    "type": "E"
+  },
+  {
+    "id": 31,
+    "question": "I like giving a speech or presentation to a large group of people.",
+    "type": "E"
+  },
+  {
+    "id": 32,
+    "question": "I like selling a product or service to a customer.",
+    "type": "E"
+  },
+  {
+    "id": 33,
+    "question": "I like managing a department or an entire office.",
+    "type": "E"
+  },
+  {
+    "id": 34,
+    "question": "I like negotiating the terms of a contract or a business deal.",
+    "type": "E"
+  },
+  {
+    "id": 35,
+    "question": "I like campaigning for a political candidate or a social cause.",
+    "type": "E"
+  },
+  {
+    "id": 36,
+    "question": "I like keeping detailed financial records or calculating taxes.",
+    "type": "C"
+  },
+  {
+    "id": 37,
+    "question": "I like developing a system for filing and organizing digital data.",
+    "type": "C"
+  },
+  {
+    "id": 38,
+    "question": "I like proofreading a document to find tiny errors or typos.",
+    "type": "C"
+  },
+  {
+    "id": 39,
+    "question": "I like working with spreadsheets and large sets of numbers.",
+    "type": "C"
+  },
+  {
+    "id": 40,
+    "question": "I like using a clear set of procedures or rules to complete a task.",
+    "type": "C"
+  }
+]
