@@ -95,5 +95,5 @@ if submitted:
     #    st.write(numeric_answers)
 
     # 🚀 NEXT PAGE
-    if st.button("👉 View Result"):
-        st.switch_page("pages/3_career_report.py")
+if st.button("👉 View Result"):
+    st.switch_page("pages/3_results.py")

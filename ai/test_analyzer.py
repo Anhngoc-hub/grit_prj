@@ -1,53 +1,33 @@
-from services.data_loader import load_career_questions
+# ai/test_analyzer.py
 
-
-def analyze_test(answers):
+def analyze_test(questions, answers):
     """
-    Phân tích kết quả bài test RIASEC
-
-    answers: list câu trả lời của học sinh
-    return: dictionary điểm của 6 nhóm RIASEC
+    Analyze Holland Test (RIASEC)
+    
+    questions: list câu hỏi (có id + type)
+    answers: dict {question_id: score}
+    
+    return:
+        scores: dict RIASEC
+        top_types: list top 3 nhóm tính cách
     """
 
-    questions = load_career_questions()
+    # Khởi tạo
+    scores = {"R":0, "I":0, "A":0, "S":0, "E":0, "C":0}
 
-    scores = {
-        "R": 0,  # Realistic
-        "I": 0,  # Investigative
-        "A": 0,  # Artistic
-        "S": 0,  # Social
-        "E": 0,  # Enterprising
-        "C": 0   # Conventional
+    # Tính điểm
+    for q in questions:
+        q_id = q.get("id")
+        q_type = q.get("type")
+
+        if q_id in answers and q_type in scores:
+            scores[q_type] += answers[q_id]
+
+    # Sắp xếp top
+    sorted_types = sorted(scores.items(), key=lambda x: x[1], reverse=True)
+    top_types = [t for t, _ in sorted_types[:3]]
+
+    return {
+        "scores": scores,
+        "top_types": top_types
     }
-
-    # đảm bảo không vượt quá số câu hỏi
-    for i, answer in enumerate(answers):
-
-        if i >= len(questions):
-            break
-
-        # nếu học sinh chọn Yes
-        if answer:
-
-            question_type = questions[i].get("type")
-
-            if question_type in scores:
-                scores[question_type] += 1
-
-    return scores
-
-
-def get_top_codes(scores, top_n=3):
-    """
-    Lấy top Holland Codes có điểm cao nhất
-    """
-
-    sorted_scores = sorted(
-        scores.items(),
-        key=lambda x: x[1],
-        reverse=True
-    )
-
-    top_codes = [code for code, score in sorted_scores[:top_n]]
-
-    return top_codes

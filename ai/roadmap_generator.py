@@ -1,35 +1,31 @@
-from services.ai_service import ask_ai
-
+# ai/roadmap_generator.py
+from services.ai_service import ask_ai  # ⚡ api_key đã config sẵn bên trong ai_service
 
 def generate_roadmap(student_profile, holland_code, major):
     """
-    Tạo lộ trình học tập cho ngành được gợi ý
+    Generate AI career roadmap.
+    API key is used internally by ask_ai().
     """
+    if isinstance(major, dict):
+        major_name = major.get("name", "Unknown")
+    else:
+        major_name = str(major)
 
     prompt = f"""
 You are a career counselor and university advisor.
 
-Student profile:
-{student_profile}
+Student profile: {student_profile}
+Holland Code: {holland_code}
+Chosen major: {major_name}
 
-Holland Code:
-{holland_code}
+Generate a roadmap with:
+1. Key skills
+2. Important subjects
+3. 4-year university plan
+4. Possible career paths
 
-Chosen major:
-{major}
-
-Create a learning roadmap for this student.
-
-The roadmap should include:
-
-1. Key skills the student should develop
-2. Important subjects to study
-3. A simple 4-year university learning plan
-4. Possible career paths after graduation
-
-Write the explanation in simple language suitable for high school students.
+Write clearly for high school students.
 """
 
-    roadmap = ask_ai(prompt)
-
-    return roadmap
+    response = ask_ai(prompt)  # ✅ api_key dùng trực tiếp trong ai_service
+    return {"overview": f"Roadmap for {major_name}", "content": response}

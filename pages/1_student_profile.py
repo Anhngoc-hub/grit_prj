@@ -91,5 +91,5 @@ if submitted:
         #    st.write(st.session_state["profile"])
 
         # 🚀 NEXT PAGE BUTTON
-        if st.button("👉 Go to Holland Test"):
-            st.switch_page("pages/2_career_test.py")
+if st.button("👉 Go to Holland Test"):
+    st.switch_page("pages/2_career_test.py")
