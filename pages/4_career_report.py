@@ -2,6 +2,7 @@ import streamlit as st
 import json
 import os
 from io import BytesIO
+import re
 
 # PDF
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer
@@ -14,7 +15,7 @@ st.set_page_config(
     layout="centered"
 )
 
-# ---------- UI STYLE ----------
+# ---------- STYLE ----------
 st.markdown("""
 <style>
 h1, h2, h3 {
@@ -30,9 +31,14 @@ h1, h2, h3 {
 BASE_DIR = os.path.dirname(os.path.dirname(__file__))
 
 def load_json(filename):
-    path = os.path.join(BASE_DIR, "data", filename)
-    with open(path, "r", encoding="utf-8") as f:
-        return json.load(f)
+    try:
+        path = os.path.join(BASE_DIR, "data", filename)
+        with open(path, "r", encoding="utf-8") as f:
+            return json.load(f)
+    except Exception as e:
+        st.error(f"❌ Error loading {filename}")
+        st.exception(e)
+        return []
 
 # ---------- IMPORT ----------
 from ai.test_analyzer import analyze_test
@@ -42,7 +48,7 @@ answers = st.session_state.get("answers")
 questions = st.session_state.get("questions")
 profile = st.session_state.get("profile")
 
-if answers is None or questions is None:
+if not answers or not questions:
     st.warning("⚠️ Please complete the test first.")
     if st.button("⬅️ Go to Test"):
         st.switch_page("pages/2_career_test.py")
@@ -55,8 +61,13 @@ majors = load_json("majors.json")
 # ---------- ANALYSIS ----------
 result = analyze_test(questions, answers)
 
-scores = result["scores"]
-top_types = result["top_types"]
+scores = result.get("scores", {})
+top_types = result.get("top_types", [])
+
+if not scores or not top_types:
+    st.error("❌ Failed to analyze test results.")
+    st.stop()
+
 holland_code = "".join(top_types)
 
 # ---------- HEADER ----------
@@ -66,7 +77,7 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 if profile:
-    st.success(f"👤 {profile['name']} | Age: {profile['age']}")
+    st.success(f"👤 {profile.get('name','Student')} | Age: {profile.get('age','?')}")
 
 # ---------- SUMMARY ----------
 st.markdown("## 🧬 Your Holland Code")
@@ -82,13 +93,20 @@ st.write(f"""
 👉 You thrive in environments aligned with this combination.
 """)
 
-# ---------- FIELD ----------
+# ---------- SCORING ----------
 def score_field(field):
     codes = field.get("related_codes", [])
     if not codes:
         return 0
     return sum(scores.get(c, 0) for c in codes) / len(codes)
 
+def score_major(major):
+    codes = major.get("riasec", [])
+    if not codes:
+        return 0
+    return sum(scores.get(c, 0) for c in codes) / len(codes)
+
+# ---------- FIELD ----------
 ranked_fields = sorted(
     [(f, score_field(f)) for f in career_fields],
     key=lambda x: x[1],
@@ -102,19 +120,12 @@ st.success(f"🎯 {top_field['name']}")
 st.write(top_field["description"])
 
 # ---------- MAJOR ----------
-def score_major(major):
-    codes = major.get("riasec", [])
-    if not codes:
-        return 0
-    return sum(scores.get(c, 0) for c in codes) / len(codes)
-
 ranked_majors = sorted(
     [(m, score_major(m)) for m in majors],
     key=lambda x: x[1],
     reverse=True
 )[:5]
 
-# ---------- DISPLAY MAJORS ----------
 st.markdown("## 🎓 Top 5 Recommended Majors")
 
 for i, (m, m_score) in enumerate(ranked_majors, 1):
@@ -129,7 +140,9 @@ for i, (m, m_score) in enumerate(ranked_majors, 1):
 
     st.markdown("---")
 
-st.session_state["selected_major"] = ranked_majors[0][0]["name"]
+# 🔥 FIX QUAN TRỌNG (lưu object, không phải string)
+best_major = ranked_majors[0][0]
+st.session_state["selected_major"] = best_major
 
 # ---------- DEVELOPMENT ----------
 st.markdown("## 🚀 How to Develop Yourself")
@@ -158,6 +171,9 @@ and strengths (**{', '.join(profile.get('strengths', []))}**):
 # ---------- PDF ----------
 st.markdown("## 📥 Export Report")
 
+def clean_text(text):
+    return re.sub('<[^<]+?>', '', text)
+
 def generate_pdf():
     buffer = BytesIO()
     doc = SimpleDocTemplate(buffer)
@@ -168,7 +184,9 @@ def generate_pdf():
     content.append(Paragraph("CAREER REPORT", styles["Title"]))
     content.append(Spacer(1, 10))
 
-    content.append(Paragraph(f"Name: {profile.get('name','')}", styles["Normal"]))
+    if profile:
+        content.append(Paragraph(f"Name: {profile.get('name','')}", styles["Normal"]))
+
     content.append(Paragraph(f"Holland Code: {holland_code}", styles["Normal"]))
     content.append(Spacer(1, 10))
 
@@ -177,13 +195,13 @@ def generate_pdf():
     content.append(Spacer(1, 10))
 
     content.append(Paragraph("Best Career Field:", styles["Heading2"]))
-    content.append(Paragraph(top_field['name'], styles["Normal"]))
-    content.append(Paragraph(top_field['description'], styles["Normal"]))
+    content.append(Paragraph(clean_text(top_field['name']), styles["Normal"]))
+    content.append(Paragraph(clean_text(top_field['description']), styles["Normal"]))
     content.append(Spacer(1, 10))
 
     content.append(Paragraph("Top 5 Majors:", styles["Heading2"]))
     for m, _ in ranked_majors:
-        content.append(Paragraph(f"- {m['name']}", styles["Normal"]))
+        content.append(Paragraph(f"- {clean_text(m['name'])}", styles["Normal"]))
 
     doc.build(content)
     buffer.seek(0)
@@ -201,5 +219,5 @@ st.download_button(
 # ---------- NAV ----------
 st.markdown("---")
 
-if st.button("Get the roadmap!"):
+if st.button("🚀 Get Your Roadmap"):
     st.switch_page("pages/5_roadmap.py")

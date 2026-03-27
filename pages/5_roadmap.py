@@ -1,8 +1,14 @@
 # pages/5_roadmap.py
 import streamlit as st
 from ai.roadmap_generator import generate_roadmap
+from io import BytesIO
+import re
 
-# ---------- PAGE CONFIG ----------
+# PDF
+from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer
+from reportlab.lib.styles import getSampleStyleSheet
+
+# ---------- CONFIG ----------
 st.set_page_config(
     page_title="Career Roadmap",
     page_icon="🛤️",
@@ -43,12 +49,25 @@ st.markdown("""
 
 st.success(f"👤 {profile.get('name','Student')} | Major: {major_name}")
 
-# ---------- GENERATE ROADMAP ----------
-with st.spinner("Analyzing your personalized roadmap..."):
-    result = generate_roadmap(profile, answers, selected_major)
+# ---------- CACHE ROADMAP (🔥 QUAN TRỌNG) ----------
+if "roadmap_result" not in st.session_state:
+    st.session_state["roadmap_result"] = None
 
-overview = result.get("overview", "")
-content = result.get("content", "")
+# ---------- GENERATE ROADMAP ----------
+if st.session_state["roadmap_result"] is None:
+    with st.spinner("Analyzing your personalized roadmap..."):
+        try:
+            result = generate_roadmap(profile, answers, selected_major)
+            st.session_state["roadmap_result"] = result
+        except Exception as e:
+            st.error("❌ Failed to generate roadmap.")
+            st.exception(e)
+            st.stop()
+
+result = st.session_state["roadmap_result"]
+
+overview = result.get("overview", "No overview available.")
+content = result.get("content", "No roadmap generated.")
 
 # ---------- OVERVIEW ----------
 st.markdown("## 🎯 Overview")
@@ -58,16 +77,54 @@ st.info(overview)
 st.markdown("## 🛤️ Your Roadmap")
 st.markdown(f"<div class='block'>{content}</div>", unsafe_allow_html=True)
 
-# ---------- DOWNLOAD BUTTON ----------
+# ---------- CLEAN TEXT ----------
+def clean_text(text):
+    return re.sub('<[^<]+?>', '', text)
+
+# ---------- DOWNLOAD TXT ----------
 def generate_text_file():
-    text = f"CAREER ROADMAP\n\n{overview}\n\n{content}"
-    return text
+    return f"CAREER ROADMAP\n\n{clean_text(overview)}\n\n{clean_text(content)}"
 
 st.download_button(
     label="📄 Download Roadmap (.txt)",
     data=generate_text_file(),
     file_name="career_roadmap.txt",
     mime="text/plain"
+)
+
+# ---------- PDF ----------
+def generate_pdf():
+    buffer = BytesIO()
+    doc = SimpleDocTemplate(buffer)
+    styles = getSampleStyleSheet()
+
+    content_pdf = []
+
+    content_pdf.append(Paragraph("CAREER ROADMAP", styles["Title"]))
+    content_pdf.append(Spacer(1, 10))
+
+    content_pdf.append(Paragraph(f"Name: {profile.get('name','Student')}", styles["Normal"]))
+    content_pdf.append(Paragraph(f"Major: {major_name}", styles["Normal"]))
+    content_pdf.append(Spacer(1, 10))
+
+    content_pdf.append(Paragraph("Overview:", styles["Heading2"]))
+    content_pdf.append(Paragraph(clean_text(overview), styles["Normal"]))
+    content_pdf.append(Spacer(1, 10))
+
+    content_pdf.append(Paragraph("Roadmap:", styles["Heading2"]))
+    content_pdf.append(Paragraph(clean_text(content), styles["Normal"]))
+
+    doc.build(content_pdf)
+    buffer.seek(0)
+    return buffer
+
+pdf = generate_pdf()
+
+st.download_button(
+    label="📄 Download Roadmap (PDF)",
+    data=pdf,
+    file_name="career_roadmap.pdf",
+    mime="application/pdf"
 )
 
 # ---------- NAVIGATION ----------
@@ -80,4 +137,5 @@ with col1:
 
 with col2:
     if st.button("🏠 Home"):
+        st.session_state["roadmap_result"] = None  # reset khi về home
         st.switch_page("app.py")

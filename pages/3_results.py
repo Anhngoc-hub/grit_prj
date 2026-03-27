@@ -14,9 +14,14 @@ st.set_page_config(
 BASE_DIR = os.path.dirname(os.path.dirname(__file__))
 
 def load_json(filename):
-    path = os.path.join(BASE_DIR, "data", filename)
-    with open(path, "r", encoding="utf-8") as f:
-        return json.load(f)
+    try:
+        path = os.path.join(BASE_DIR, "data", filename)
+        with open(path, "r", encoding="utf-8") as f:
+            return json.load(f)
+    except Exception as e:
+        st.error(f"❌ Error loading {filename}")
+        st.exception(e)
+        return []
 
 # ---------- IMPORT AI ----------
 from ai.test_analyzer import analyze_test
@@ -26,7 +31,7 @@ answers = st.session_state.get("answers")
 questions = st.session_state.get("questions")
 profile = st.session_state.get("profile")
 
-if answers is None or questions is None:
+if not answers or not questions:
     st.warning("⚠️ Please complete the test first.")
     if st.button("⬅️ Go to Test"):
         st.switch_page("pages/2_career_test.py")
@@ -39,8 +44,13 @@ majors = load_json("majors.json")
 # ---------- ANALYSIS ----------
 result = analyze_test(questions, answers)
 
-scores = result["scores"]
-top_types = result["top_types"]
+scores = result.get("scores", {})
+top_types = result.get("top_types", [])
+
+if not scores or not top_types:
+    st.error("❌ Failed to analyze test results.")
+    st.stop()
+
 holland_code = "".join(top_types)
 
 # ---------- HEADER ----------
@@ -50,7 +60,7 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 if profile:
-    st.success(f"👤 {profile['name']} | Age: {profile['age']}")
+    st.success(f"👤 {profile.get('name','Student')} | Age: {profile.get('age','?')}")
 
 # ---------- CHART ----------
 st.markdown("## 📈 Personality Profile")
@@ -89,6 +99,8 @@ ranked_fields = sorted(
 # ---------- DISPLAY ----------
 st.markdown("## 💼 Recommended Career Fields")
 
+best_major = None  # 🔥 lưu lại để dùng cho roadmap
+
 for field, f_score in ranked_fields:
 
     st.markdown(f"### 🔹 {field['name']}")
@@ -97,7 +109,7 @@ for field, f_score in ranked_fields:
 
     st.write(field["description"])
 
-    related_majors = [m for m in majors if m["field"] == field["id"]]
+    related_majors = [m for m in majors if m.get("field") == field.get("id")]
 
     if related_majors:
         st.markdown("**🎓 Suggested Majors:**")
@@ -108,13 +120,22 @@ for field, f_score in ranked_fields:
             reverse=True
         )
 
-        for m, m_score in ranked_majors[:3]:
+        for i, (m, m_score) in enumerate(ranked_majors[:3]):
             st.write(f"• **{m['name']}**")
             st.caption(f"{m['description']} (Match: {round(m_score,1)})")
+
+            # 🔥 lấy major tốt nhất đầu tiên
+            if best_major is None and i == 0:
+                best_major = m
+
     else:
         st.write("No major data available.")
 
     st.markdown("---")
+
+# ---------- SAVE BEST MAJOR ----------
+if best_major:
+    st.session_state["selected_major"] = best_major
 
 # ---------- INSIGHT ----------
 st.markdown("## 🧠 Overall Insight")

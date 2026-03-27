@@ -8,7 +8,7 @@ if defined _OLD_CODEPAGE (
     "%SystemRoot%\System32\chcp.com" 65001 > nul
 )
 
-set VIRTUAL_ENV=C:\Users\PALS\OneDrive\Tài liệu\coding\tin học\grit\STL-2026\.venv
+set VIRTUAL_ENV=G:\GRIT 25-26\grit\career-ai\.venv
 
 if not defined PROMPT set PROMPT=$P$G
 

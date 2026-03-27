@@ -75,7 +75,6 @@ if submitted:
     if name.strip() == "" or age == 0:
         st.error("⚠️ Please enter your name and age.")
     else:
-        # Save to session
         st.session_state["profile"] = {
             "name": name,
             "age": age,
@@ -86,10 +85,5 @@ if submitted:
 
         st.success("✅ Profile saved successfully!")
 
-        # Optional preview
-       # with st.expander("📄 Preview your profile"):
-        #    st.write(st.session_state["profile"])
-
-        # 🚀 NEXT PAGE BUTTON
-if st.button("👉 Go to Holland Test"):
-    st.switch_page("pages/2_career_test.py")
+        # 🔥 chuyển trang ngay
+        st.switch_page("pages/2_career_test.py")

@@ -9,11 +9,10 @@ st.set_page_config(
     layout="centered"
 )
 
-# ---------- LOAD DATA (FIXED PATH) ----------
+# ---------- LOAD DATA ----------
 @st.cache_data
 def load_questions():
     try:
-        # Get root directory (go up from /pages/)
         BASE_DIR = os.path.dirname(os.path.dirname(__file__))
         file_path = os.path.join(BASE_DIR, "data", "career_test.json")
 
@@ -21,7 +20,7 @@ def load_questions():
             return json.load(f)
 
     except Exception as e:
-        st.error("❌ Error loading questions. Check your file path.")
+        st.error("❌ Error loading questions.")
         st.exception(e)
         return []
 
@@ -36,15 +35,24 @@ Rate how much you agree with each statement
 """, unsafe_allow_html=True)
 
 # ---------- CHECK PROFILE ----------
-profile = st.session_state.get("profile", None)
+profile = st.session_state.get("profile")
 
 if not profile:
     st.warning("⚠️ Please complete your profile first.")
     if st.button("⬅️ Go back to Profile"):
-        st.switch_page("app.py")
+        st.switch_page("pages/1_student_profile.py")
     st.stop()
 
 st.success(f"👋 Welcome {profile['name']}")
+
+# ---------- SCALE ----------
+scale = {
+    "Strongly Disagree": 1,
+    "Disagree": 2,
+    "Neutral": 3,
+    "Agree": 4,
+    "Strongly Agree": 5
+}
 
 # ---------- FORM ----------
 with st.form("holland_test_form"):
@@ -52,15 +60,6 @@ with st.form("holland_test_form"):
     st.markdown("### 📋 Questions")
 
     answers = {}
-
-    # Answer scale
-    scale = {
-        "Strongly Disagree": 1,
-        "Disagree": 2,
-        "Neutral": 3,
-        "Agree": 4,
-        "Strongly Agree": 5
-    }
 
     for q in questions:
         st.markdown(f"**{q['id']}. {q['question']}**")
@@ -74,12 +73,17 @@ with st.form("holland_test_form"):
 
         st.markdown("---")
 
-    submitted = st.form_submit_button("📊 Submit Answers")
+    submitted = st.form_submit_button("📊 Submit & View Result")
 
 # ---------- HANDLE SUBMIT ----------
 if submitted:
 
-    # Convert answers to numeric
+    # Validate: ensure all answered
+    if None in answers.values():
+        st.error("⚠️ Please answer all questions before submitting.")
+        st.stop()
+
+    # Convert to numeric
     numeric_answers = {
         qid: scale[ans] for qid, ans in answers.items()
     }
@@ -90,10 +94,5 @@ if submitted:
 
     st.success("✅ Test submitted successfully!")
 
-    # Preview
-    #with st.expander("🔍 Review your answers"):
-    #    st.write(numeric_answers)
-
-    # 🚀 NEXT PAGE
-if st.button("👉 View Result"):
+    # 🔥 chuyển trang ngay (QUAN TRỌNG)
     st.switch_page("pages/3_results.py")
